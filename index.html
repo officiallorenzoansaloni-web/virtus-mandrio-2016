@@ -703,7 +703,7 @@ table{font-size:13.5px}th,td{padding:8px 6px}
 }
 @media(prefers-reduced-motion:no-preference){.dlg{animation:sl .2s ease-out}@keyframes sl{from{transform:translateX(30px);opacity:.5}}}
 </style>
-<meta name="vm-build" content="1796758644"><style id="polish">
+<meta name="vm-build" content="1796758801"><style id="polish">
 /* ===== MOCKUP: rifinitura professionale ===== */
 :root{--ease:cubic-bezier(.2,.8,.2,1)}
 body{font-feature-settings:"tnum" 1,"ss01" 1}
@@ -806,11 +806,11 @@ body.vm-anim #head,body.vm-anim #main{animation:vmUp .5s var(--ease) both}
 /* 7 conto alla rovescia */
 .hero.has-cd .hcd,.hero.has-cd .hcd+.lab{display:none}.vcdl{margin-bottom:8px}
 .vcd b{color:var(--acc)}
-.vcd{display:flex;gap:8px;justify-content:center;margin:12px auto 4px}
+.vcd{display:flex;gap:8px;justify-content:center;margin:12px auto 10px}
 .vcd>div{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:7px 10px;min-width:58px;text-align:center}
 .vcd b{display:block;font-size:24px;line-height:30px;height:30px;overflow:hidden;font-variant-numeric:tabular-nums}
-.vcd b span{display:block;animation:vmFlip .45s cubic-bezier(.2,.8,.2,1)}
-@keyframes vmFlip{from{transform:translateY(-100%);opacity:0}}
+.vcd b span{display:block;animation:vmFlip .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes vmFlip{from{transform:translateY(-35%);opacity:.35}}
 .vcd em{font-style:normal;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 @media(max-width:760px){.vcd>div{min-width:0;flex:1;max-width:76px;padding:6px 4px}.vcd b{font-size:20px}}
 @media (prefers-reduced-motion:reduce){.vm-rv{opacity:1;transform:none}.toast,.vcd b span,#modal .pbars i{animation:none!important}}
@@ -1644,7 +1644,7 @@ function cdPaint(){const h=document.querySelector('#main .hero[data-g]');const b
  if(box.children.length!==v.length)box.innerHTML=v.map(([n,l])=>`<div><b><span></span></b><em>${l}</em></div>`).join('');
  v.forEach(([n],i)=>{const b=box.children[i].querySelector('b');const x=String(n).padStart(2,'0');if(b.dataset.v!==x){b.dataset.v=x;b.innerHTML='<span>'+x+'</span>'}})}
 function countdown(){const h=document.querySelector('#main .hero[data-g]');if(!h)return;const g=S.gare.find(x=>x.id===h.dataset.g);if(!g||g.data<TODAY||gEsito(g)||!g.ora)return;const c=h.querySelector('.hcd');if(!c)return;
- if(!h.querySelector('.vcd')){c.insertAdjacentHTML('beforebegin','<div class="vcd"></div><div class="lab vcdl">Alla partita</div>');h.classList.add('has-cd')}cdPaint();if(!FX.cdT)FX.cdT=setInterval(cdPaint,1000)}
+ if(!h.querySelector('.vcd')){c.insertAdjacentHTML('beforebegin','<div class="vcd"></div>');h.classList.add('has-cd')}cdPaint();if(!FX.cdT)FX.cdT=setInterval(cdPaint,1000)}
 /* 8. scorrimento col dito tra le pagine */
 let sx=null,sy=0,sdx=0,lock=0;const mainEl=()=>$('#main');
 function noSwipe(t){if(!isPh()||$('#modal').innerHTML||document.querySelector('.clsheet.open'))return true;for(let n=t;n&&n!==document.body;n=n.parentElement){if(n.matches&&n.matches('input,textarea,select,[data-noswipe],.pbars'))return true;if(n.scrollWidth>n.clientWidth+4){const o=getComputedStyle(n).overflowX;if(o==='auto'||o==='scroll')return true}}return false}
