@@ -518,7 +518,7 @@ table{font-size:13.5px}th,td{padding:8px 6px}
 }
 @media(prefers-reduced-motion:no-preference){.dlg{animation:sl .2s ease-out}@keyframes sl{from{transform:translateX(30px);opacity:.5}}}
 </style>
-</head>
+<meta name="vm-build" content="1796740238"></head>
 <body>
 
 <div class="wrap">
@@ -1210,5 +1210,10 @@ const W={url:'',code:'',pend:0,gen:0,q:Promise.resolve(),recent:[],
 render();
 }
 </script>
-</body>
+<script>
+/* controllo aggiornamenti: solo online. Se sul sito c'e' una versione piu' nuova la ricarica da sola */
+(function(){try{if(!/^https?:/.test(location.protocol))return;var m=document.querySelector('meta[name=vm-build]');if(!m)return;var cur=m.content;
+fetch(location.pathname,{cache:'reload'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="vm-build" content="([^"]+)"/);
+if(x&&x[1]!==cur&&sessionStorage.getItem('vm_rl')!==x[1]){sessionStorage.setItem('vm_rl',x[1]);location.reload()}}).catch(function(){})}catch(e){}})();
+</script></body>
 </html>
