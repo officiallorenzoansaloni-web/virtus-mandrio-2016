@@ -527,6 +527,21 @@ table.rank td.n:nth-child(1){text-align:left}
 #newbtn .btn{font-size:0;padding:0;width:50px;min-width:50px;justify-content:center}#newbtn .btn b{font-size:26px;margin:0}
 .cmdbar{min-width:0}
 }
+/* Allenamenti telefono: appello centrato, opzioni in menu orizzontale */
+@media(max-width:720px){
+.apl>.row:first-child{align-items:center;text-align:center;gap:12px}
+.apl>.row:first-child>div:first-child{text-align:center;width:100%}
+.apl>.row:first-child>.row{justify-content:center!important;gap:48px!important;width:100%}
+.apl>.row:first-child>.row>div{text-align:center!important}
+.apl>.row:nth-of-type(2){flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;margin:6px -16px 12px!important;padding:2px 16px;width:calc(100% + 32px)}
+.apl>.row:nth-of-type(2)::-webkit-scrollbar{display:none}
+.apl>.row:nth-of-type(2)>*{flex:none}
+.apl>.row:nth-of-type(2)>span{display:none}
+.apl>.row:nth-of-type(2)>label{white-space:nowrap}
+.apl>p.sm{text-align:center}
+#newbtn .btn{width:50px;height:50px;border-radius:50%!important;padding:0!important;display:inline-flex;align-items:center;justify-content:center}
+#newbtn .btn b{display:block;margin:0!important;font-size:30px!important;line-height:1;font-weight:500;transform:translateY(-2px)}
+}
 
 /* vertical lists (Rosa, Partite) */
 .list{display:flex;flex-direction:column;gap:8px}
@@ -570,7 +585,7 @@ table{font-size:13.5px}th,td{padding:8px 6px}
 }
 @media(prefers-reduced-motion:no-preference){.dlg{animation:sl .2s ease-out}@keyframes sl{from{transform:translateX(30px);opacity:.5}}}
 </style>
-<meta name="vm-build" content="1796743755"></head>
+<meta name="vm-build" content="1796743955"></head>
 <body>
 
 <div class="wrap">
