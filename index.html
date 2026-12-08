@@ -573,6 +573,18 @@ table.rank td.n:nth-child(1){text-align:left}
 .sch-t b,.sch-t span,.sch-t small{text-align:center;width:100%}
 .sch-t small{margin-top:2px;min-height:12px}
 .sch-p i{border:1px solid var(--line)}.sch-p i.y{border-color:transparent}
+/* ===== riquadri Bilancio/Gol (A) e banner centrato */
+.kA{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(160deg,var(--h1),var(--card) 70%);border:1px solid var(--hb,var(--line))}
+.kA:after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(247,215,22,.16),transparent 70%);pointer-events:none}
+.kbig{font-size:46px;font-weight:800;letter-spacing:-.02em;line-height:1;margin:8px 0 16px;font-variant-numeric:tabular-nums}.kbig span{color:var(--mute);font-weight:500;font-size:30px;margin:0 2px}
+.kseg{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:3px;background:var(--card2,rgba(255,255,255,.05));margin-bottom:8px}.kseg i{display:block;height:100%;border-radius:99px}
+.kleg{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}.kleg b{color:var(--ink)}
+.kgl{display:flex;align-items:flex-end;gap:30px;margin-top:14px}.kgl div b{display:block;font-size:46px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.kgl div span{display:block;margin-top:4px}
+.kgl em{margin-left:auto;font-style:normal;font-size:22px;font-weight:800;border-radius:99px;padding:6px 16px;background:rgba(255,255,255,.07)}
+@media(max-width:720px){.kbig{font-size:40px}.kgl{gap:20px}.kgl div b{font-size:38px}}
+.hero{padding:26px 24px}
+.hside>b{position:static;transform:none;white-space:normal;text-align:center}
+.hmid{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 
 /* vertical lists (Rosa, Partite) */
 .list{display:flex;flex-direction:column;gap:8px}
@@ -616,7 +628,7 @@ table{font-size:13.5px}th,td{padding:8px 6px}
 }
 @media(prefers-reduced-motion:no-preference){.dlg{animation:sl .2s ease-out}@keyframes sl{from{transform:translateX(30px);opacity:.5}}}
 </style>
-<meta name="vm-build" content="1796751822"></head>
+<meta name="vm-build" content="1796751952"></head>
 <body>
 
 <div class="wrap">
@@ -882,10 +894,13 @@ function vSquadra(){
   ${todo.length?`<div class="note"><b style="color:var(--acc)">${todo.length}</b><span>${todo.length>1?'Partite da completare':'Partita da completare'}: ${todo.map(g=>`<a href="#gare" data-g="${esc(g.id)}">${esc(title(g.avv))} (${esc(fd(g.data))})</a>`).join(', ')}</span></div>`:''}
   ${hero}
   <div class="duo">
-   <div class="panel pad"><div class="row"><div><div class="lab">Bilancio</div><div class="bign">${c.W}–${c.D}–${c.L}</div></div></div>
-    <div class="lab" style="margin-top:14px">Ultime 10</div><div class="form" style="margin-top:6px">${done.slice(-10).map(g=>`<span class="chip ${gEsito(g)}" title="${esc(fdy(g.data)+' · '+title(g.avv)+' '+gScore(g))}">${ESL[gEsito(g)]}</span>`).join('')||'<span class="mu">Nessuna partita giocata.</span>'}</div></div>
-   <div class="panel pad"><div class="lab">Gol</div><div class="row" style="margin-top:4px"><div style="display:flex;gap:26px"><div><div class="bign">${c.gf}</div><div class="mu">Fatti</div></div><div><div class="bign" style="color:var(--mute)">${c.gs}</div><div class="mu">Subiti</div></div></div><div style="text-align:right"><div class="bign" style="color:${c.gf-c.gs>=0?'var(--acc2)':'var(--l)'}">${c.gf-c.gs>0?'+':''}${c.gf-c.gs}</div><div class="mu">Differenza</div></div></div>
-</div>
+   <div class="panel pad kA"><div class="lab">Bilancio</div><div class="kbig">${c.W}<span>–</span>${c.D}<span>–</span>${c.L}</div>
+    <div class="kseg"><i style="width:${done.length?c.W/done.length*100:0}%;background:var(--acc2)"></i><i style="width:${done.length?c.D/done.length*100:0}%;background:var(--l3,#9fb0a5)"></i><i style="width:${done.length?c.L/done.length*100:0}%;background:var(--l)"></i></div>
+    <div class="kleg"><span><b>${c.W}</b> vinte</span><span><b>${c.D}</b> pari</span><span><b>${c.L}</b> perse</span></div>
+    <div class="lab" style="margin-top:16px">Ultime 10</div><div class="form" style="margin-top:6px">${done.slice(-10).map(g=>`<span class="chip ${gEsito(g)}" title="${esc(fdy(g.data)+' · '+title(g.avv)+' '+gScore(g))}">${ESL[gEsito(g)]}</span>`).join('')||'<span class="mu">Nessuna partita giocata.</span>'}</div></div>
+   <div class="panel pad kA"><div class="lab">Gol</div><div class="kgl"><div><b>${c.gf}</b><span class="mu">Fatti</span></div><div><b style="color:var(--mute)">${c.gs}</b><span class="mu">Subiti</span></div><em style="color:${c.gf-c.gs>=0?'var(--acc2)':'var(--l)'}">${c.gf-c.gs>0?'+':''}${c.gf-c.gs}</em></div>
+    <div class="kseg" style="margin-top:22px"><i style="width:${c.gf+c.gs?c.gf/(c.gf+c.gs)*100:0}%;background:linear-gradient(90deg,var(--acc2),var(--acc))"></i></div>
+    <div class="kleg"><span>Media <b>${done.length?num(c.gf/done.length,1):'–'}</b> fatti a partita</span><span><b>${done.length?num(c.gs/done.length,1):'–'}</b> subiti</span></div></div>
   </div>
   <div class="sec"><span class="pillh">Classifiche <b>3</b></span></div>
   <div class="grid g3">
