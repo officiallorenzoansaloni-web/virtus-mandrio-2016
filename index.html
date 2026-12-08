@@ -703,7 +703,7 @@ table{font-size:13.5px}th,td{padding:8px 6px}
 }
 @media(prefers-reduced-motion:no-preference){.dlg{animation:sl .2s ease-out}@keyframes sl{from{transform:translateX(30px);opacity:.5}}}
 </style>
-<meta name="vm-build" content="1796757921"><style id="polish">
+<meta name="vm-build" content="1796758223"><style id="polish">
 /* ===== MOCKUP: rifinitura professionale ===== */
 :root{--ease:cubic-bezier(.2,.8,.2,1)}
 body{font-feature-settings:"tnum" 1,"ss01" 1}
@@ -724,16 +724,12 @@ b,.fig b,.kn,.kbig,.bign,td.n,.score,.cvx,.cln,.agd b{font-variant-numeric:tabul
 #nav svg,.rail svg{stroke-width:1.6}
 /* micro-interazioni */
 .panel,.hero,.kA,.agc,.mi,.cld,.btn,.chip2,.rb{transition:transform .25s var(--ease),border-color .25s,background-color .25s,box-shadow .25s}
-.hero:hover,.kA:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
 .btn:active,.chip2:active,.rb:active{transform:scale(.96)}
 /* animazioni d'ingresso (solo al cambio pagina) */
 @keyframes vmUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes vmGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes vmRise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-body.vm-anim #head .head>*,body.vm-anim #main>*{animation:vmUp .55s var(--ease) both}
-body.vm-anim #main>*:nth-child(2){animation-delay:.06s}body.vm-anim #main>*:nth-child(3){animation-delay:.12s}body.vm-anim #main>*:nth-child(4){animation-delay:.18s}body.vm-anim #main>*:nth-child(5){animation-delay:.24s}body.vm-anim #main>*:nth-child(n+6){animation-delay:.3s}
-body.vm-anim .bar i,body.vm-anim .kseg i,body.vm-anim .pb i,body.vm-anim .mt2 i,body.vm-anim .bar2 i{transform-origin:left;animation:vmGrow 1s .25s var(--ease) both}
-body.vm-anim .pbars i{transform-origin:bottom;animation:vmRise .8s .3s var(--ease) both}
+body.vm-anim #head,body.vm-anim #main{animation:vmUp .5s var(--ease) both}
 /* scheletro di caricamento */
 @keyframes vmShim{to{background-position:-200% 0}}
 #main:empty{min-height:60vh;border-radius:22px;background:linear-gradient(90deg,rgba(255,255,255,.04) 25%,rgba(255,255,255,.09) 37%,rgba(255,255,255,.04) 63%) 0 0/200% 100%;animation:vmShim 1.4s linear infinite}
@@ -772,7 +768,6 @@ body.vm-anim .pbars i{transform-origin:bottom;animation:vmRise .8s .3s var(--eas
 .mxb{margin:0 6px 12px;width:calc(100% - 12px);justify-content:center}
 /* 4 tooltip grafici */
 .pbars i{cursor:pointer;transition:filter .2s}.pbars i.tip-on,.pbars i:hover{filter:brightness(1.35)}
-#modal .pbars i{transform-origin:bottom;animation:vmRise .8s .15s cubic-bezier(.2,.8,.2,1) both}
 .vm-tip{position:fixed;z-index:200;transform:translate(-50%,calc(-100% + 6px));opacity:0;pointer-events:none;background:#f2f0e2;color:#0b1a11;font-weight:800;font-size:12px;padding:6px 10px;border-radius:9px;white-space:nowrap;max-width:80vw;overflow:hidden;text-overflow:ellipsis;transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1);box-shadow:0 8px 22px rgba(0,0,0,.4)}
 .vm-tip.on{opacity:1;transform:translate(-50%,-100%)}
 /* 5 aggiornamento dal vivo */
@@ -792,6 +787,17 @@ body.vm-anim .pbars i{transform-origin:bottom;animation:vmRise .8s .3s var(--eas
 @keyframes vmTin{from{opacity:0;transform:translate(-50%,40px) scale(.96)}to{opacity:1;transform:translate(-50%,0)}}
 @keyframes vmTout{to{opacity:0;transform:translate(-50%,30px)}}
 @keyframes vmTb{to{transform:scaleX(0)}}
+/* scheda partita stile calendario */
+.gmh{padding:16px 18px;margin-bottom:16px;border-color:rgba(255,255,255,.08)}
+.gmh .cvs{margin:16px 0 10px;gap:10px}.gmh .cvs img,.gmh .cvs .cvl img{height:72px;max-width:84px}.gmh .cvs .cvl .av{width:64px;height:64px}.gmh .cvs b{font-size:15px;margin-top:8px}
+.gmh .cvx{font-size:40px;line-height:1.05;color:var(--acc);font-variant-numeric:tabular-nums;min-width:90px}.gmh .cvx span{display:block}.gmh .cvx.multi{font-size:24px}
+.gmh .ckv{grid-template-columns:110px 1fr;margin-top:12px}.gmh .ckv span,.gmh .ckv b{font-size:14px;padding:9px 0}.gmh .ckv>:nth-last-child(-n+2){border-bottom:0}
+@media(max-width:600px){.gmh{padding:14px}.gmh .cvs img,.gmh .cvs .cvl img{height:56px}.gmh .cvx{font-size:32px;min-width:70px}.gmh .cvx.multi{font-size:20px}.gmh .ckv{grid-template-columns:96px 1fr}}
+/* riquadri scheda giocatore centrati */
+.sch-c{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.sch-c .sch-l{text-align:center;width:100%}.sch-c .pbars,.sch-c .sch-p{width:100%}.sch-c>.sm{text-align:center;width:100%}
+.gmh .cvs>div>img,.gmh .cvs .cvl{height:72px;display:flex;align-items:center;justify-content:center;margin:0 auto}
+@media(max-width:600px){.gmh .cvs>div>img,.gmh .cvs .cvl{height:56px}}
 /* 7 conto alla rovescia */
 .hero.has-cd .hcd,.hero.has-cd .hcd+.lab{display:none}.vcdl{margin-bottom:8px}
 .vcd b{color:var(--acc)}
@@ -1617,7 +1623,7 @@ function mxHtml(g){const sc=Object.entries(g.gol||{}).filter(([k,v])=>S.gioMap[k
  return `<div class="mx"><div><div class="mxi">${sc.join('')}${info.join('')||'<span>Nessun dettaglio ancora</span>'}</div><button class="btn mxb" data-g="${esc(g.id)}">Apri scheda completa</button></div></div>`}
 function mxOpen(id,anim){document.querySelectorAll('#main .mx').forEach(x=>x.remove());document.querySelectorAll('#main .mi.xp').forEach(x=>x.classList.remove('xp'));
  FX.open=id;if(!id)return;const it=[...document.querySelectorAll('#main .mi[data-gs]')].find(x=>x.dataset.gs===id);const g=S.gare.find(x=>x.id===id);if(!it||!g){FX.open=null;return}
- it.classList.add('xp');it.insertAdjacentHTML('afterend',mxHtml(g));const m=it.nextElementSibling;if(anim){void m.offsetWidth}m.classList.add('on');if(!anim)m.classList.add('now')}
+ it.classList.add('xp');it.insertAdjacentHTML('afterend',mxHtml(g));const m=it.nextElementSibling;m.classList.add('on','now')}
 document.addEventListener('click',e=>{const it=e.target.closest('#main .mi[data-gs]');if(!it||!isPh())return;e.stopPropagation();e.preventDefault();const id=it.dataset.gs;mxOpen(FX.open===id?null:id,true)},true);
 /* 4. valori dei grafici al tocco */
 let tip;function tipShow(el){const t=el.dataset.tip;if(!t)return;if(!tip){tip=document.createElement('div');tip.className='vm-tip';document.body.appendChild(tip)}tip.textContent=t;const r=el.getBoundingClientRect(),w=tip.offsetWidth/2;tip.style.left=Math.min(innerWidth-8-w,Math.max(8+w,r.left+r.width/2))+'px';tip.style.top=(r.top-8)+'px';tip.classList.add('on');document.querySelectorAll('.tip-on').forEach(x=>x.classList.remove('tip-on'));el.classList.add('tip-on')}
@@ -1642,6 +1648,16 @@ document.addEventListener('touchmove',e=>{if(sx===null)return;const dx=e.touches
  const i=ORD.indexOf(view());if((dx>0&&i===0)||(dx<0&&i===ORD.length-1))sdx=dx/4;else sdx=dx;const m=mainEl();m.style.transition='none';m.style.transform=`translateX(${sdx*.6}px)`;m.style.opacity=1-Math.min(.5,Math.abs(sdx)/600)},{passive:true});
 document.addEventListener('touchend',()=>{if(sx===null)return;const m=mainEl();m.style.transition='transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s';m.style.transform='';m.style.opacity='';
  if(lock>0&&Math.abs(sdx)>70){const i=ORD.indexOf(view())+(sdx<0?1:-1);if(i>=0&&i<ORD.length)location.hash=ORD[i]}sx=null;setTimeout(()=>{m.style.transition=''},320)});
+
+/* scheda partita in stile calendario */
+function gmh(g){const i0=(g.incontri||[])[0]||{};const gi=i0.giornata?(/^\s*\d+\s*$/.test(i0.giornata)?'Giornata '+String(i0.giornata).trim():title(String(i0.giornata))):'';const sc=gScore(g)||'';const cv=gConv(g).length;const ss=sc.split(' · ');
+ const R=REG(g.comp);const gl=R.tempi?(g.incontri||[]).map(i=>{const t=incGol(i);return t?(g.ct==='T'?t[1]+'–'+t[0]:t[0]+'–'+t[1]):''}).filter(Boolean).join(' · '):'';
+ const st=gStato(g);const kvr=[['Data',esc(fd(g.data)+' '+g.data.slice(0,4))+(g.ora?' · Ore '+esc(g.ora):'')],['Campo',esc(title(g.campo||''))+(g.ct?(g.campo?' · ':'')+(g.ct==='C'?'In casa':g.ct==='T'?'In trasferta':''):'')],['Ritrovo',esc(g.ritrovo||'')],['Fase',esc(gi)],['Gol',esc(gl)],['Stato',esc(st)],['Convocati',cv?String(cv):'<em>Da inserire</em>']].filter(x=>x[1]);
+ return`<div class="cdet gmh"><div class="cup pa">Partita · ${esc(title(g.comp))}</div>
+ <div class="cvs"><div><img src="${MANDRIO_LG}" alt=""><b>${esc(S.cfg.nome||'Virtus Mandrio')}</b></div><div class="cvx${ss.length>1?' multi':''}">${sc?ss.map(x=>`<span>${esc(x)}</span>`).join(''):'VS'}</div><div><span class="cvl">${tav(g.avv)}</span><b>${esc(title(g.avv))}</b></div></div>
+ <div class="ckv">${kvr.map(([a,b])=>`<span>${a}</span><b>${b}</b>`).join('')}</div></div>`}
+const _sg=showGara;
+showGara=function(id){_sg(id);const g=S.gare.find(x=>x.id===id);const d=$('#modal .dbody');if(!g||!d)return;const a=d.querySelector('.sbd2'),m=d.querySelector('.meta2');if(a){a.insertAdjacentHTML('beforebegin',gmh(g));a.remove()}if(m)m.remove()};
 /* aggancio al disegno della pagina */
 const _draw=draw;
 draw=function(){const v=view(),pc=FX.prev!==v;const old=pc?null:snap();
@@ -1650,7 +1666,7 @@ draw=function(){const v=view(),pc=FX.prev!==v;const old=pc?null:snap();
  navInd(!FX.navOk);FX.navOk=true;
  if(FX.open&&v==='gare'&&isPh())mxOpen(FX.open,false);
  countdown();
- if(pc)requestAnimationFrame(reveal);else liveFlash(old)};
+ };
 }
 
 }
@@ -1665,7 +1681,7 @@ if(x&&x[1]!==cur&&sessionStorage.getItem('vm_rl')!==x[1]){sessionStorage.setItem
  var lg=document.querySelector('.mlogo img,.logo img');
  var sp=document.createElement('div');sp.id='vmSplash';sp.innerHTML='<img alt="" src="'+(lg?lg.src:'')+'"><b>Virtus Mandrio 2016</b><i></i>';document.body.appendChild(sp);
  var shown=false;
- function anim(){document.body.classList.add('vm-anim');clearTimeout(anim.t);anim.t=setTimeout(function(){document.body.classList.remove('vm-anim')},1600);count()}
+ function anim(){document.body.classList.add('vm-anim');clearTimeout(anim.t);anim.t=setTimeout(function(){document.body.classList.remove('vm-anim')},700)}
  function count(){var els=document.querySelectorAll('#head .fig b,.kn,.kbig,.bign,.agd b');els.forEach(function(el){
    if(el.children.length&&!el.classList.contains('kbig'))return;
    var nodes=[];(function walk(n){n.childNodes.forEach(function(c){if(c.nodeType===3&&/\d/.test(c.nodeValue))nodes.push(c);else if(c.nodeType===1&&c.tagName!=='SPAN')walk(c)})})(el);
