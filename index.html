@@ -639,6 +639,27 @@ html::before{content:"";position:fixed;inset:-10vh -10vw;z-index:-1;pointer-even
 }
 @media(min-width:721px){.rb .tip{background:#123321;color:var(--ink);border:1px solid rgba(247,213,20,.45);box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:60;font-weight:700}.rb.flash .tip{opacity:1}.rb{position:relative}}
 @media(min-width:721px){.rb .tip,.rb:hover .tip,.rb:focus-visible .tip,.rb.flash .tip{display:none!important}}
+/* calendario: pannello laterale / foglio */
+.clwrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+.clside{position:sticky;top:16px;padding:0}
+.cph{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}.cph b{font-size:16px}
+.clside .clx{display:none}
+.cpb{padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+.cdet{border-radius:14px;padding:12px;background:var(--card2);border:1px solid transparent}.cdet.on{border-color:rgba(247,213,20,.5)}
+.cup{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--acc2,#43c47a)}.cup.pa{color:var(--acc)}
+.cvs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:6px;margin:12px 0 6px}.cvs img,.cvs .cvl img{height:48px;width:auto;max-width:56px;object-fit:contain}.cvs .cvl .av{width:44px;height:44px;margin:0 auto}.cvs b{display:block;font-size:13px;margin-top:4px}.cvx{font-size:22px;font-weight:800}
+.ckv{display:grid;grid-template-columns:84px 1fr;margin-top:8px}.ckv span,.ckv b{padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}.ckv span{color:var(--mute)}.ckv b{font-weight:600}.ckv em{color:var(--mute);font-style:normal;font-weight:500}
+.cacts{display:flex;gap:8px;margin-top:12px}.cacts>*{flex:1;justify-content:center;text-align:center;min-height:38px}
+.cle.on{outline:2px solid #fff;outline-offset:-1px}
+.clsheet{display:none}
+@media(max-width:960px){.clwrap{grid-template-columns:1fr}.clside{display:none}
+.clsheet{display:block;position:fixed;inset:0;z-index:70;pointer-events:none}
+.clsheet .clbk{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .2s}
+.clsheet .clsh{position:absolute;left:0;right:0;bottom:0;max-height:78vh;overflow:auto;background:rgba(8,24,15,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--line);border-radius:22px 22px 0 0;transform:translateY(105%);transition:transform .25s;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.clsheet.open{pointer-events:auto}.clsheet.open .clbk{opacity:1}.clsheet.open .clsh{transform:none}
+.clsh .grab{width:40px;height:5px;border-radius:9px;background:rgba(255,255,255,.25);margin:10px auto 0}
+.clsh .clx{display:inline-flex;width:36px;height:36px;padding:0;align-items:center;justify-content:center}
+}
 
 /* vertical lists (Rosa, Partite) */
 .list{display:flex;flex-direction:column;gap:8px}
@@ -682,7 +703,7 @@ table{font-size:13.5px}th,td{padding:8px 6px}
 }
 @media(prefers-reduced-motion:no-preference){.dlg{animation:sl .2s ease-out}@keyframes sl{from{transform:translateX(30px);opacity:.5}}}
 </style>
-<meta name="vm-build" content="1796753509"></head>
+<meta name="vm-build" content="1796753691"></head>
 <body>
 
 <div class="wrap">
@@ -1101,7 +1122,7 @@ async function toggleCell(aid,pid){
 }
 
 /* ---------- Calendario (griglia mensile) ---------- */
-let cm='',cdd='';
+let cm='',cdd='',cev='',csh=false;
 function vCal(){
   const ev=[...S.gare.map(g=>({k:'g',id:g.id,d:g.data,o:g.ora||'',t:title(g.avv),s:title(g.comp)+(gScore(g)?' · '+gScore(g):''),x:false})),
     ...S.all.map(a=>({k:'a',id:a.id,d:a.data,o:a.ora||'',t:'Allenamento',s:a.campo||'',x:!!a.annullato}))].filter(e=>e.d).sort((a,b)=>a.d.localeCompare(b.d)||a.o.localeCompare(b.o));
@@ -1114,22 +1135,34 @@ function vCal(){
   const mlab=k=>MM[+k.slice(5,7)-1]+(k.slice(0,4)!==TODAY.slice(0,4)?' '+k.slice(2,4):'');
   const MESIL=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
   const i=mons.indexOf(cm);
-  const chipE=e=>`<button class="cle ${e.k==='g'?'pa':''} ${e.x?'xx':''}" data-${e.k}="${esc(e.id)}">${e.o?`<i>${esc(e.o)}</i>`:''}${e.k==='g'?esc(e.t):(e.x?'Annullato':'Allenamento')}</button>`;
+  const chipE=e=>`<button class="cle ${e.k==='g'?'pa':''} ${e.x?'xx':''} ${cev===e.k+':'+e.id?'on':''}" data-cev="${e.k}:${esc(e.id)}" data-cevd="${e.d}">${e.o?`<i>${esc(e.o)}</i>`:''}${e.k==='g'?esc(e.t):(e.x?'Annullato':'Allenamento')}</button>`;
   let cells='';for(let k=0;k<lead;k++)cells+='<div class="cld out"></div>';
   for(let dd=1;dd<=days;dd++){const ds=`${cm}-${p2(dd)}`;const es=byD[ds]||[];const dow=(lead+dd-1)%7;
     cells+=`<div class="cld ${ds===TODAY?'tod':''} ${ds===cdd?'sel':''} ${dow>4?'we':''}" data-cdd="${ds}"><span class="cln">${dd}</span><div class="cles">${es.map(chipE).join('')}</div><div class="cldots">${es.map(e=>`<u class="${e.k==='g'?'pa':''} ${e.x?'xx':''}"></u>`).join('')}</div></div>`}
   const tail=(7-(lead+days)%7)%7;for(let k=0;k<tail;k++)cells+='<div class="cld out"></div>';
   const sel=byD[cdd]||[];const sd=pd(cdd);
-  const card=e=>`<button class="agc ${e.k==='g'?'pa':''} ${e.x?'xx':''}" data-${e.k}="${esc(e.id)}"><span class="agt"><em>${e.k==='g'?'Partita':'Allenamento'}${e.o?' · '+esc(e.o):''}${e.x?' · Annullato':''}</em><b>${esc(e.t)}</b>${e.s?`<small>${esc(e.s)}</small>`:''}</span></button>`;
+  if(!sel.some(e=>cev===e.k+':'+e.id))cev=sel[0]?sel[0].k+':'+sel[0].id:'';
+  const kv=r=>`<div class="ckv">${r.filter(x=>x[1]).map(([a,b])=>`<span>${a}</span><b>${b}</b>`).join('')}</div>`;
+  const det=e=>{if(e.k==='g'){const g=S.gare.find(x=>x.id===e.id);if(!g)return'';const i0=(g.incontri||[])[0]||{};const gi=i0.giornata?(/^\s*\d+\s*$/.test(i0.giornata)?'Giornata '+String(i0.giornata).trim():title(String(i0.giornata))):'';const cv=gConv(g).length;const sc=gScore(g);
+      return`<div class="cdet ${cev===e.k+':'+e.id?'on':''}"><div class="cup pa">Partita · ${esc(title(g.comp))}${g.ora?' · '+esc(g.ora):''}</div>
+      <div class="cvs"><div><img src="${MANDRIO_LG}" alt=""><b>Mandrio</b></div><div class="cvx">${sc?esc(sc):'VS'}</div><div><span class="cvl">${tav(g.avv)}</span><b>${esc(title(g.avv))}</b></div></div>
+      ${kv([['Campo',esc(title(g.campo||''))+(g.ct?(g.campo?' · ':'')+(g.ct==='C'?'In casa':g.ct==='T'?'In trasferta':''):'')],['Ritrovo',esc(g.ritrovo||'')],['Fase',esc(gi)],['Stato',esc(gStato(g))],['Convocati',cv?String(cv):'<em>Da inserire</em>']])}
+      <div class="cacts"><button class="chip2" data-g="${esc(g.id)}">Apri partita</button>${S.edit?`<button class="btn" data-cedit="${esc(g.id)}">Modifica</button>`:''}</div></div>`}
+    const a=S.all.find(x=>x.id===e.id);if(!a)return'';const st=allStato(a);
+    return`<div class="cdet ${cev===e.k+':'+e.id?'on':''}"><div class="cup">Allenamento${a.ora?' · '+esc(a.ora):''}</div>
+      ${kv([['Campo',esc(a.campo||'')],['Stato',esc(st)],['Presenti',st==='Svolto'?`${(a.presenti||[]).length} / ${S.gio.length}`:'—']])}
+      <div class="cacts"><button class="${st==='Annullato'?'chip2':'btn'}" data-a="${esc(a.id)}">Apri appello</button></div></div>`};
+  const panel=`<div class="cph"><b>${GG[sd.getDay()]} ${sd.getDate()} ${MESIL[sd.getMonth()]}</b><button class="chip2 ic clx" data-clx="1" aria-label="Chiudi">✕</button></div><div class="cpb">${sel.length?sel.map(det).join(''):'<p class="empty">Nessun impegno in questo giorno.</p>'}</div>`;
   const inM=Object.values(byD).flat(),nA=inM.filter(e=>e.k==='a'&&!e.x).length,nG=inM.filter(e=>e.k==='g').length;
   return{t:'Calendario',sub:'Allenamenti e partite del mese',acts:'',
    figs:[[nA,'Allenamenti','Nel mese','g'],[nG,'Partite','Nel mese',''],[inM.length,'Impegni','Totale','n']],
    body:`<div class="agf">${mons.map(k=>`<button class="chip2 ${cm===k?'on':''}" data-cm="${k}">${mlab(k)}</button>`).join('')}</div>
-   <div class="panel clp"><div class="clh"><button class="chip2 ic" data-cm="${mons[Math.max(0,i-1)]}" aria-label="Mese precedente" ${i<=0?'disabled':''}>‹</button><h3>${MESIL[m-1]} ${y}</h3><button class="chip2 ic" data-cm="${mons[Math.min(mons.length-1,i+1)]}" aria-label="Mese successivo" ${i>=mons.length-1?'disabled':''}>›</button></div>
+   <div class="clwrap"><div class="panel clp"><div class="clh"><button class="chip2 ic" data-cm="${mons[Math.max(0,i-1)]}" aria-label="Mese precedente" ${i<=0?'disabled':''}>‹</button><h3>${MESIL[m-1]} ${y}</h3><button class="chip2 ic" data-cm="${mons[Math.min(mons.length-1,i+1)]}" aria-label="Mese successivo" ${i>=mons.length-1?'disabled':''}>›</button></div>
    <div class="clg clw">${['Lun','Mar','Mer','Gio','Ven','Sab','Dom'].map(x=>`<span>${x}</span>`).join('')}</div>
    <div class="clg">${cells}</div>
    <div class="cllg"><span><u></u>Allenamento</span><span><u class="pa"></u>Partita</span><span><u class="xx"></u>Annullato</span></div></div>
-   <div class="cldy"><h3>${GG[sd.getDay()]} ${sd.getDate()} ${MESIL[sd.getMonth()]}</h3>${sel.length?`<div class="agg">${sel.map(card).join('')}</div>`:'<p class="empty">Nessun impegno in questo giorno.</p>'}</div>`};
+   <aside class="panel clside">${panel}</aside></div>
+   <div class="clsheet ${csh&&sel.length?'open':''}"><div class="clbk" data-clx="1"></div><div class="clsh"><div class="grab"></div>${panel}</div></div>`};
 }
 /* ---------- drawer ---------- */
 const close=()=>{$('#modal').innerHTML=''};
@@ -1293,7 +1326,10 @@ document.addEventListener('click',e=>{
   const rk=t.closest('[data-rk]');if(rk){const k=rk.dataset.rk;rs.d=rs.k===k?-rs.d:(k==='nome'||k==='ruolo'?1:-1);rs.k=k;render();return}
   const amb=t.closest('[data-amo]');if(amb){amo=amb.dataset.amo;render();return}
   const cmb=t.closest('[data-cm]');if(cmb){cm=cmb.dataset.cm;render();return}
-  if(!t.closest('[data-a],[data-g]')){const cdb=t.closest('[data-cdd]');if(cdb){cdd=cdb.dataset.cdd;render();return}}
+  const cxe=t.closest('[data-clx]');if(cxe){csh=false;render();return}
+  const cvb=t.closest('[data-cev]');if(cvb){cev=cvb.dataset.cev;cdd=cvb.dataset.cevd;csh=true;render();return}
+  const ced=t.closest('[data-cedit]');if(ced){const g=S.gare.find(x=>x.id===ced.dataset.cedit);if(g)editGara(g);return}
+  if(!t.closest('[data-a],[data-g]')){const cdb=t.closest('[data-cdd]');if(cdb){cdd=cdb.dataset.cdd;cev='';csh=true;render();return}}
   const as=t.closest('[data-as]');if(as){if(ap&&ap.dirty&&!confirmLeave())return;apLoad(S.all.find(a=>a.id===as.dataset.as));render();scrollTo({top:0,behavior:'smooth'});return}
   const pp=t.closest('[data-ap]');if(pp&&ap&&S.edit){const k=pp.dataset.ap,s=ap.presenti.includes(k)?'P':ap.giustificati.includes(k)?'G':'';ap.presenti=ap.presenti.filter(x=>x!==k);ap.giustificati=ap.giustificati.filter(x=>x!==k);if(s==='')ap.presenti.push(k);ap.dirty=true;render();return}
   const g=t.closest('[data-g]');if(g){if(g.tagName==='A')e.preventDefault();showGara(g.dataset.g);return}
@@ -1316,7 +1352,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close();if((e.key==='Enter'||e.key===' ')&&e.target.classList&&['cd','rw','mi','cmpr','hero'].some(c=>e.target.classList.contains(c))){e.preventDefault();e.target.click()}});
 document.addEventListener('input',e=>{if(e.target.id==='gq'){gf.q=e.target.value;render()}if(e.target.id==='rq'){rs.q=e.target.value;render()}if(e.target.id==='cq'){rs.cpq=e.target.value;render()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='gst'){gf.st=t.value;render()}if(t.id==='amsel'){am=t.value;render()}if(t.id==='apann'&&ap){ap.annullato=t.checked;ap.dirty=true;render()}});
-addEventListener('hashchange',()=>{close();scrollTo(0,0);render()});
+addEventListener('hashchange',()=>{close();if(typeof csh!=='undefined')csh=false;scrollTo(0,0);render()});
 
 /* ---------- Google Sheet sync (owner) ---------- */
 const SHEET_ID='15rWSYy_tIuo8S9NwhCr3Q3uknLv6KsKsXqMQ5Tcv5SA',SHEET_SRV='Google Sheets';
