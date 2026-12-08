@@ -503,6 +503,30 @@ table.rank td.n:nth-child(1){text-align:left}
 .sres{position:fixed;left:12px;right:12px;top:auto;margin-top:8px}
 .sres .sk{width:58px}
 }
+/* ===== Allenamenti telefono: appello rapido */
+@media(max-width:720px){
+.apl{padding:16px}
+.apl>.row:first-child{flex-direction:column;align-items:stretch;gap:14px}
+.apl>.row:first-child>.row{justify-content:flex-start;gap:34px!important;order:2}
+.apl>.row:first-child>.row>div{text-align:left!important}
+.apl .bign{font-size:52px;line-height:1}
+.apd{font-size:21px}
+.apl>.row:nth-of-type(2){margin:6px 0 12px!important;gap:8px;flex-wrap:wrap}
+.apl .chip2{min-height:42px;padding:8px 16px;font-size:14px}
+.apl #apall{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:800}
+.apg{grid-template-columns:1fr;gap:0}
+.apg button{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;min-height:54px;padding:10px 4px;font-size:16px;font-weight:600}
+.apg button .ck{width:28px;height:28px;border-radius:50%;border-width:1.5px;font-size:15px}
+.apg button.P,.apg button.G{background:none}
+.apg button.P{border-bottom-color:var(--line)}
+#apsave{position:fixed;left:14px;right:14px;bottom:78px;z-index:40;min-height:52px;border-radius:16px;font-size:16px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+#apsave:disabled{display:none}
+}
+@media(max-width:720px){
+#apsave{bottom:132px}
+#newbtn .btn{font-size:0;padding:0;width:50px;min-width:50px;justify-content:center}#newbtn .btn b{font-size:26px;margin:0}
+.cmdbar{min-width:0}
+}
 
 /* vertical lists (Rosa, Partite) */
 .list{display:flex;flex-direction:column;gap:8px}
@@ -546,7 +570,7 @@ table{font-size:13.5px}th,td{padding:8px 6px}
 }
 @media(prefers-reduced-motion:no-preference){.dlg{animation:sl .2s ease-out}@keyframes sl{from{transform:translateX(30px);opacity:.5}}}
 </style>
-<meta name="vm-build" content="1796742511"></head>
+<meta name="vm-build" content="1796743755"></head>
 <body>
 
 <div class="wrap">
