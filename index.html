@@ -569,6 +569,10 @@ table.rank td.n:nth-child(1){text-align:left}
 .tl2 .chip2.ann,.tl2 .btn.sm2{height:40px;min-height:40px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1;font-size:14px;margin:0;box-sizing:border-box}
 .tl2 .chip2.ann input{width:18px;height:18px;margin:0;accent-color:var(--acc)}
 @media(max-width:720px){.tl2 .sp{display:none}.tl2 .chip2.ann,.tl2 .btn.sm2{flex:1 1 auto}}
+.sch-t>div{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:84px;text-align:center}
+.sch-t b,.sch-t span,.sch-t small{text-align:center;width:100%}
+.sch-t small{margin-top:2px;min-height:12px}
+.sch-p i{border:1px solid var(--line)}.sch-p i.y{border-color:transparent}
 
 /* vertical lists (Rosa, Partite) */
 .list{display:flex;flex-direction:column;gap:8px}
@@ -612,7 +616,7 @@ table{font-size:13.5px}th,td{padding:8px 6px}
 }
 @media(prefers-reduced-motion:no-preference){.dlg{animation:sl .2s ease-out}@keyframes sl{from{transform:translateX(30px);opacity:.5}}}
 </style>
-<meta name="vm-build" content="1796750608"></head>
+<meta name="vm-build" content="1796751822"></head>
 <body>
 
 <div class="wrap">
@@ -1129,10 +1133,10 @@ function showPlayer(id){
   const comps={};for(const g of gl){const c=title(g.comp||'–');comps[c]=(comps[c]||0)+1}
   const meta=[p.ruolo,p.nato?'Nato il '+fdy(p.nato):'',p.piede?'Piede '+String(p.piede).toLowerCase():'',p.maglia?'N. '+p.maglia:''].filter(Boolean).map(esc).join(' · ');
   const body=`<div class="sch"><div class="sch-h"><span class="sch-av">${esc(ini)}</span><div><b>${esc(title(p.nome))}</b><span>${meta||'–'}</span></div></div>
-  <div class="sch-t"><div><b>${s.gare}</b><span>Partite</span><small>su ${tg}</small></div><div><b>${esc(String(s.min).replace('.',','))}'</b><span>Minuti</span></div><div><b>${s.gol}</b><span>Gol</span></div><div><b>${Math.round(s.pct*100)}%</b><span>Allenamenti</span><small>${s.all}/${svolti.length}</small></div></div>
+  <div class="sch-t"><div><b>${s.gare}</b><span>Partite</span><small>su ${tg}</small></div><div><b>${esc(String(s.min).replace('.',','))}'</b><span>Minuti</span><small>&nbsp;</small></div><div><b>${s.gol}</b><span>Gol</span><small>&nbsp;</small></div><div><b>${Math.round(s.pct*100)}%</b><span>Allenamenti</span><small>${s.all}/${svolti.length}</small></div></div>
   <div class="sch-g"><div class="sch-c"><span class="sch-l">Minuti per partita</span>${ch.length?`<div class="pbars">${ch.map(g=>`<i title="${esc(fd(g.data)+' · '+title(g.avv)+' · '+g.minuti[id]+' min')}" style="height:${Math.max(6,Math.round((+g.minuti[id]||0)/mm*100))}%"></i>`).join('')}</div>`:'<p class="sm">Nessuna convocazione.</p>'}</div>
   <div class="sch-c"><span class="sch-l">Presenze agli allenamenti</span><div class="sch-p">${ss.map(a=>`<i class="${(a.presenti||[]).includes(id)?'y':''}" title="${esc(fd(a.data))}"></i>`).join('')}</div><span class="sm">Ultime ${ss.length} sedute svolte</span></div></div>
-  ${Object.keys(comps).length?`<div class="sch-k">${Object.entries(comps).map(([c,n])=>`<span>${esc(c)} <b>${n}</b></span>`).join('')}</div>`:''}</div>
+  </div>
   <h3 style="margin-top:16px">Partite</h3>${gl.length?`<div class="scroll"><table><thead><tr><th>Data</th><th>Avversario</th><th class="hide-s">Competizione</th><th class="n">Min.</th><th class="n">Gol</th></tr></thead><tbody>${gl.map(g=>`<tr><td style="white-space:nowrap">${esc(fd(g.data))}</td><td>${esc(title(g.avv))}</td><td class="hide-s">${esc(title(g.comp))}</td><td class="n">${esc(g.minuti[id])}</td><td class="n">${g.gol&&g.gol[id]?'<b>'+esc(g.gol[id])+'</b>':''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="sm">Nessuna convocazione.</p>'}`;
   open(esc(title(p.nome)),p.nome,body,S.edit?`<button class="btn danger" id="pdel">Elimina</button><span class="sp"></span><button class="btn" id="pedit">Modifica</button>`:'');
   if(S.edit){$('#pedit').onclick=()=>editPlayer(p);$('#pdel').onclick=()=>askDel('Eliminare il giocatore? I suoi minuti restano nelle partite ma non verranno più mostrati.',async()=>{if(await del('giocatori/'+p.id)){close();toast('Giocatore eliminato')}})}
