@@ -703,7 +703,7 @@ table{font-size:13.5px}th,td{padding:8px 6px}
 }
 @media(prefers-reduced-motion:no-preference){.dlg{animation:sl .2s ease-out}@keyframes sl{from{transform:translateX(30px);opacity:.5}}}
 </style>
-<meta name="vm-build" content="1796758332"><style id="polish">
+<meta name="vm-build" content="1796758387"><style id="polish">
 /* ===== MOCKUP: rifinitura professionale ===== */
 :root{--ease:cubic-bezier(.2,.8,.2,1)}
 body{font-feature-settings:"tnum" 1,"ss01" 1}
@@ -798,6 +798,9 @@ body.vm-anim #head,body.vm-anim #main{animation:vmUp .5s var(--ease) both}
 .sch-c .sch-l{text-align:center;width:100%}.sch-c .pbars,.sch-c .sch-p{width:100%}.sch-c>.sm{text-align:center;width:100%}
 .gmh .cvs>div>img,.gmh .cvs .cvl{height:72px;display:flex;align-items:center;justify-content:center;margin:0 auto}
 @media(max-width:600px){.gmh .cvs>div>img,.gmh .cvs .cvl{height:56px}}
+/* riquadri statistiche giocatore */
+.sch-t>div{display:grid!important;grid-template-rows:auto auto auto;align-content:center;justify-items:center;row-gap:3px;padding:14px 6px!important;min-height:92px}
+.sch-t b{line-height:1!important}.sch-t span,.sch-t small{line-height:1.2;margin:0!important}
 /* 7 conto alla rovescia */
 .hero.has-cd .hcd,.hero.has-cd .hcd+.lab{display:none}.vcdl{margin-bottom:8px}
 .vcd b{color:var(--acc)}
@@ -1352,7 +1355,7 @@ function showPlayer(id){
   const comps={};for(const g of gl){const c=title(g.comp||'–');comps[c]=(comps[c]||0)+1}
   const meta=[p.ruolo,p.nato?'Nato il '+fdy(p.nato):'',p.piede?'Piede '+String(p.piede).toLowerCase():'',p.maglia?'N. '+p.maglia:''].filter(Boolean).map(esc).join(' · ');
   const body=`<div class="sch"><div class="sch-h"><span class="sch-av">${esc(ini)}</span><div><b>${esc(title(p.nome))}</b><span>${meta||'–'}</span></div></div>
-  <div class="sch-t"><div><b>${s.gare}</b><span>Partite</span><small>su ${tg}</small></div><div><b>${esc(String(s.min).replace('.',','))}'</b><span>Minuti</span><small>&nbsp;</small></div><div><b>${s.gol}</b><span>Gol</span><small>&nbsp;</small></div><div><b>${Math.round(s.pct*100)}%</b><span>Allenamenti</span><small>${s.all}/${svolti.length}</small></div></div>
+  <div class="sch-t"><div><b>${s.gare}</b><span>Partite</span><small>su ${tg}</small></div><div><b>${esc(String(s.min).replace('.',','))}'</b><span>Minuti</span><small>${s.gare?'Media '+String(Math.round(s.min/s.gare*10)/10).replace('.',',')+"'":'&nbsp;'}</small></div><div><b>${s.gol}</b><span>Gol</span><small>${s.gare?String(Math.round(s.gol/s.gare*100)/100).replace('.',',')+' a partita':'&nbsp;'}</small></div><div><b>${Math.round(s.pct*100)}%</b><span>Allenamenti</span><small>${s.all}/${svolti.length}</small></div></div>
   <div class="sch-g"><div class="sch-c"><span class="sch-l">Minuti per partita</span>${ch.length?`<div class="pbars">${ch.map(g=>`<i title="${esc(fd(g.data)+' · '+title(g.avv)+' · '+g.minuti[id]+' min')}" style="height:${Math.max(6,Math.round((+g.minuti[id]||0)/mm*100))}%"></i>`).join('')}</div>`:'<p class="sm">Nessuna convocazione.</p>'}</div>
   <div class="sch-c"><span class="sch-l">Presenze agli allenamenti</span><div class="sch-p">${ss.map(a=>`<i class="${(a.presenti||[]).includes(id)?'y':''}" title="${esc(fd(a.data))}"></i>`).join('')}</div><span class="sm">Ultime ${ss.length} sedute svolte</span></div></div>
   </div>
