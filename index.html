@@ -592,6 +592,23 @@ table.rank td.n:nth-child(1){text-align:left}
 .rend th.n,.rend td.n{text-align:center}
 @media(max-width:720px){.duo.duo3{grid-template-columns:1fr 1fr}.duo.duo3>:first-child{grid-column:1/-1}.kc .kn{font-size:44px}}
 .grid.g3 .ph2{padding-bottom:0}.grid.g3 table.rank th{padding-top:0}
+/* ===== effetto vetro (glass) */
+:root[data-theme=verde]{--card:rgba(24,52,35,.52);--card2:rgba(46,82,58,.42);--line:rgba(255,255,255,.09);--field:rgba(4,14,8,.38);--bg2:rgba(9,24,15,.72);--c3:rgba(255,255,255,.07);--l2:rgba(255,255,255,.14);--glass:blur(18px) saturate(150%)}
+html{background:#04100a}
+body{background:transparent!important}
+html::before{content:"";position:fixed;inset:-10vh -10vw;z-index:-1;pointer-events:none;
+ background:radial-gradient(40vw 40vw at 12% 8%,rgba(46,170,92,.38),transparent 70%),radial-gradient(38vw 38vw at 92% 22%,rgba(247,213,20,.20),transparent 70%),radial-gradient(50vw 45vw at 70% 95%,rgba(46,170,92,.26),transparent 70%),radial-gradient(35vw 35vw at 5% 80%,rgba(247,213,20,.10),transparent 70%),linear-gradient(180deg,#05140c,#030a06)}
+.panel,.hero,.kA,.dlg,.cmdbar,.agc,.note,.sres,.pillh,.wrap .rail,.syncb{-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.25)}
+.hero,.kA{background:linear-gradient(150deg,rgba(40,90,58,.55),rgba(18,40,27,.45))!important}
+.dlg{background:rgba(10,28,18,.80)}
+.sres{background:rgba(10,28,18,.88)}
+.wrap .rail{background:rgba(8,22,14,.62)}
+.agc:hover,.hero:hover{border-color:var(--acc)}
+.panel .panel{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+@media(max-width:720px){:root[data-theme=verde]{--glass:blur(14px) saturate(140%)}
+ html::before{background:radial-gradient(90vw 70vw at 10% 5%,rgba(46,170,92,.38),transparent 70%),radial-gradient(80vw 70vw at 100% 45%,rgba(247,213,20,.16),transparent 70%),radial-gradient(90vw 80vw at 30% 100%,rgba(46,170,92,.26),transparent 70%),linear-gradient(180deg,#05140c,#030a06)}
+ .wrap .rail{background:rgba(8,22,14,.72)!important}}
+@media(max-width:720px){.cmdbar{-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:none;background:none}.srchw input{-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass)}}
 
 /* vertical lists (Rosa, Partite) */
 .list{display:flex;flex-direction:column;gap:8px}
@@ -635,7 +652,7 @@ table{font-size:13.5px}th,td{padding:8px 6px}
 }
 @media(prefers-reduced-motion:no-preference){.dlg{animation:sl .2s ease-out}@keyframes sl{from{transform:translateX(30px);opacity:.5}}}
 </style>
-<meta name="vm-build" content="1796753178"></head>
+<meta name="vm-build" content="1796753271"></head>
 <body>
 
 <div class="wrap">
