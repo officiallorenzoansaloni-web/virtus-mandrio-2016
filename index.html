@@ -565,6 +565,10 @@ table.rank td.n:nth-child(1){text-align:left}
 @media(max-width:720px){.agg{grid-template-columns:1fr}.agf{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 14px;padding:2px 16px;scrollbar-width:none}.agf::-webkit-scrollbar{display:none}.agf>*{flex:none}.wrap .rail nav .rb .tip{font-size:10.5px}}
 .sch-c .pbars i{max-width:none}
 .sch-t>div,.sch-c{background:var(--card2)}
+.tl2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}.tl2 .sp{flex:1}
+.tl2 .chip2.ann,.tl2 .btn.sm2{height:40px;min-height:40px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1;font-size:14px;margin:0;box-sizing:border-box}
+.tl2 .chip2.ann input{width:18px;height:18px;margin:0;accent-color:var(--acc)}
+@media(max-width:720px){.tl2 .sp{display:none}.tl2 .chip2.ann,.tl2 .btn.sm2{flex:1 1 auto}}
 
 /* vertical lists (Rosa, Partite) */
 .list{display:flex;flex-direction:column;gap:8px}
@@ -608,7 +612,7 @@ table{font-size:13.5px}th,td{padding:8px 6px}
 }
 @media(prefers-reduced-motion:no-preference){.dlg{animation:sl .2s ease-out}@keyframes sl{from{transform:translateX(30px);opacity:.5}}}
 </style>
-<meta name="vm-build" content="1796750447"></head>
+<meta name="vm-build" content="1796750528"></head>
 <body>
 
 <div class="wrap">
@@ -1151,8 +1155,9 @@ function showAll(id){
   const st=k=>a.presenti.includes(k)?'P':a.giustificati.includes(k)?'G':'';
   const lab={P:'Presente','':'Assente'};
   const body=()=>`<p class="sm" style="margin-top:0">${esc(a.ora||'')} · ${esc(a.campo||'')} · ${esc(allStato(a))} · Presenti <b>${a.presenti.length}</b></p>
-  ${S.edit?`<div class="fg" style="margin-bottom:12px"><label class="f">Ora<input id="aora" value="${esc(a.ora||'')}"></label><label class="f">Campo<input id="acampo" value="${esc(a.campo||'')}"></label><label class="f" style="align-self:end;display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="aann" ${a.annullato?'checked':''}> Annullato</label></div>
-  <div class="tools"><span class="sm">Tocca un nome per passare da Assente a Presente.</span><span class="sp"></span><button class="btn ghost sm2" id="aallp">Tutti presenti</button><button class="btn ghost sm2" id="anone">Azzera</button></div>`:''}
+  ${S.edit?`<div class="fg" style="margin-bottom:12px"><label class="f">Ora<input id="aora" value="${esc(a.ora||'')}"></label><label class="f">Campo<input id="acampo" value="${esc(a.campo||'')}"></label></div>
+  <div class="tools tl2"><label class="chip2 ann"><input type="checkbox" id="aann" ${a.annullato?'checked':''}> Annullato</label><span class="sp"></span><button class="btn ghost sm2" id="aallp">Tutti presenti</button><button class="btn ghost sm2" id="anone">Azzera</button></div>
+  <p class="sm" style="margin:0 0 10px">Tocca un nome per passare da Assente a Presente.</p>`:''}
   <div class="att">${pl.map(p=>`<button data-pp="${esc(p.id)}" class="${st(p.id)}" ${S.edit?'':'disabled'}><span>${esc(title(p.nome))}</span><span class="sm">${lab[st(p.id)]}</span></button>`).join('')}</div>`;
   open(`Allenamento ${esc(fd(a.data))}`,'allenamento',`<div id="abody">${body()}</div>`,S.edit?`<button class="btn danger" id="adel">Elimina</button><span class="sp"></span><button class="btn ghost" data-close>Annulla</button><button class="btn" id="asave">Salva presenze</button>`:'');
   if(!S.edit)return;
