@@ -703,7 +703,7 @@ table{font-size:13.5px}th,td{padding:8px 6px}
 }
 @media(prefers-reduced-motion:no-preference){.dlg{animation:sl .2s ease-out}@keyframes sl{from{transform:translateX(30px);opacity:.5}}}
 </style>
-<meta name="vm-build" content="1796753691"></head>
+<meta name="vm-build" content="1796753748"></head>
 <body>
 
 <div class="wrap">
@@ -973,7 +973,7 @@ function vSquadra(){
     <div class="kseg"><i style="width:${done.length?c.W/done.length*100:0}%;background:var(--acc2)"></i><i style="width:${done.length?c.D/done.length*100:0}%;background:var(--l3,#9fb0a5)"></i><i style="width:${done.length?c.L/done.length*100:0}%;background:var(--l)"></i></div>
     <div class="lab" style="margin-top:16px">Ultime 10</div><div class="form" style="margin-top:6px">${done.slice(-10).map(g=>`<span class="chip ${gEsito(g)}" title="${esc(fdy(g.data)+' · '+title(g.avv)+' '+gScore(g))}">${ESL[gEsito(g)]}</span>`).join('')||'<span class="mu">Nessuna partita giocata.</span>'}</div></div>
    <div class="panel pad kA kc"><div class="lab">Gol fatti</div><div class="kn">${c.gf}</div></div>
-   <div class="panel pad kA kc"><div class="lab">Gol subiti</div><div class="kn" style="color:var(--mute)">${c.gs}</div></div>
+   <div class="panel pad kA kc"><div class="lab">Gol subiti</div><div class="kn">${c.gs}</div></div>
   </div>
   <div class="sec"><span class="pillh">Classifiche <b>3</b></span></div>
   <div class="grid g3">
