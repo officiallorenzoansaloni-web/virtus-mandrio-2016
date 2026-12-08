@@ -638,6 +638,7 @@ html::before{content:"";position:fixed;inset:-10vh -10vw;z-index:-1;pointer-even
 .clh h3{font-size:18px}
 }
 @media(min-width:721px){.rb .tip{background:#123321;color:var(--ink);border:1px solid rgba(247,213,20,.45);box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:60;font-weight:700}.rb.flash .tip{opacity:1}.rb{position:relative}}
+@media(min-width:721px){.rb .tip,.rb:hover .tip,.rb:focus-visible .tip,.rb.flash .tip{display:none!important}}
 
 /* vertical lists (Rosa, Partite) */
 .list{display:flex;flex-direction:column;gap:8px}
@@ -681,7 +682,7 @@ table{font-size:13.5px}th,td{padding:8px 6px}
 }
 @media(prefers-reduced-motion:no-preference){.dlg{animation:sl .2s ease-out}@keyframes sl{from{transform:translateX(30px);opacity:.5}}}
 </style>
-<meta name="vm-build" content="1796753439"></head>
+<meta name="vm-build" content="1796753509"></head>
 <body>
 
 <div class="wrap">
@@ -1456,6 +1457,5 @@ render();
 (function(){try{if(!/^https?:/.test(location.protocol))return;var m=document.querySelector('meta[name=vm-build]');if(!m)return;var cur=m.content;
 fetch(location.pathname,{cache:'reload'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="vm-build" content="([^"]+)"/);
 if(x&&x[1]!==cur&&sessionStorage.getItem('vm_rl')!==x[1]){sessionStorage.setItem('vm_rl',x[1]);location.reload()}}).catch(function(){})}catch(e){}})();
-</script><script>document.addEventListener('click',e=>{const r=e.target.closest('#nav .rb');if(!r)return;document.querySelectorAll('#nav .rb.flash').forEach(x=>x.classList.remove('flash'));r.classList.add('flash');clearTimeout(r._t);r._t=setTimeout(()=>r.classList.remove('flash'),1800)});</script>
-</body>
+</script></body>
 </html>
