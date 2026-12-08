@@ -612,7 +612,7 @@ table{font-size:13.5px}th,td{padding:8px 6px}
 }
 @media(prefers-reduced-motion:no-preference){.dlg{animation:sl .2s ease-out}@keyframes sl{from{transform:translateX(30px);opacity:.5}}}
 </style>
-<meta name="vm-build" content="1796750528"></head>
+<meta name="vm-build" content="1796750570"></head>
 <body>
 
 <div class="wrap">
@@ -1046,7 +1046,7 @@ function vCal(){
   const nA=list.filter(e=>e.k==='a').length,nG=list.length-nA;
   return{t:'Calendario',sub:cm?'Impegni del mese':'Prossimi impegni · allenamenti e partite',acts:'',
    figs:[[nA,'Allenamenti','Nel periodo','g'],[nG,'Partite','Nel periodo',''],[list.length,'Impegni','Totale','n']],
-   body:`<div class="agf"><button class="chip2 ${cm?'':'on'}" data-cm="">Prossimi</button>${[...mons.filter(m=>m>=TODAY.slice(0,7)),...mons.filter(m=>m<TODAY.slice(0,7)).reverse()].map(m=>`<button class="chip2 ${cm===m?'on':''}" data-cm="${m}">${mlab(m)}</button>`).join('')}</div>
+   body:`<div class="agf"><button class="chip2 ${cm?'':'on'}" data-cm="">Prossimi</button>${[...mons].map(m=>`<button class="chip2 ${cm===m?'on':''}" data-cm="${m}">${mlab(m)}</button>`).join('')}</div>
    ${weeks.length?weeks.map(w=>`<div class="agw ${w.w===t0?'now':''}"><h3>${w.w===t0?'Questa settimana · ':''}${wl(w.w)}</h3><div class="agg">${w.e.map(card).join('')}</div></div>`).join(''):'<p class="empty">Nessun impegno.</p>'}`};
 }
 /* ---------- drawer ---------- */
