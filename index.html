@@ -703,7 +703,7 @@ table{font-size:13.5px}th,td{padding:8px 6px}
 }
 @media(prefers-reduced-motion:no-preference){.dlg{animation:sl .2s ease-out}@keyframes sl{from{transform:translateX(30px);opacity:.5}}}
 </style>
-<meta name="vm-build" content="1796758533"><style id="polish">
+<meta name="vm-build" content="1796758644"><style id="polish">
 /* ===== MOCKUP: rifinitura professionale ===== */
 :root{--ease:cubic-bezier(.2,.8,.2,1)}
 body{font-feature-settings:"tnum" 1,"ss01" 1}
@@ -801,6 +801,8 @@ body.vm-anim #head,body.vm-anim #main{animation:vmUp .5s var(--ease) both}
 /* riquadri statistiche giocatore */
 .sch-t>div{display:grid!important;grid-template-rows:auto auto auto;align-content:center;justify-items:center;row-gap:3px;padding:14px 6px!important;min-height:92px}
 .sch-t b{line-height:1!important}.sch-t span,.sch-t small{line-height:1.2;margin:0!important}
+/* margini uguali a destra e sinistra (PC) */
+@media(min-width:721px){.page{padding-left:32px!important;padding-right:32px!important}}
 /* 7 conto alla rovescia */
 .hero.has-cd .hcd,.hero.has-cd .hcd+.lab{display:none}.vcdl{margin-bottom:8px}
 .vcd b{color:var(--acc)}
