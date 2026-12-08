@@ -703,7 +703,7 @@ table{font-size:13.5px}th,td{padding:8px 6px}
 }
 @media(prefers-reduced-motion:no-preference){.dlg{animation:sl .2s ease-out}@keyframes sl{from{transform:translateX(30px);opacity:.5}}}
 </style>
-<meta name="vm-build" content="1796758223"><style id="polish">
+<meta name="vm-build" content="1796758332"><style id="polish">
 /* ===== MOCKUP: rifinitura professionale ===== */
 :root{--ease:cubic-bezier(.2,.8,.2,1)}
 body{font-feature-settings:"tnum" 1,"ss01" 1}
@@ -1624,7 +1624,7 @@ function mxHtml(g){const sc=Object.entries(g.gol||{}).filter(([k,v])=>S.gioMap[k
 function mxOpen(id,anim){document.querySelectorAll('#main .mx').forEach(x=>x.remove());document.querySelectorAll('#main .mi.xp').forEach(x=>x.classList.remove('xp'));
  FX.open=id;if(!id)return;const it=[...document.querySelectorAll('#main .mi[data-gs]')].find(x=>x.dataset.gs===id);const g=S.gare.find(x=>x.id===id);if(!it||!g){FX.open=null;return}
  it.classList.add('xp');it.insertAdjacentHTML('afterend',mxHtml(g));const m=it.nextElementSibling;m.classList.add('on','now')}
-document.addEventListener('click',e=>{const it=e.target.closest('#main .mi[data-gs]');if(!it||!isPh())return;e.stopPropagation();e.preventDefault();const id=it.dataset.gs;mxOpen(FX.open===id?null:id,true)},true);
+
 /* 4. valori dei grafici al tocco */
 let tip;function tipShow(el){const t=el.dataset.tip;if(!t)return;if(!tip){tip=document.createElement('div');tip.className='vm-tip';document.body.appendChild(tip)}tip.textContent=t;const r=el.getBoundingClientRect(),w=tip.offsetWidth/2;tip.style.left=Math.min(innerWidth-8-w,Math.max(8+w,r.left+r.width/2))+'px';tip.style.top=(r.top-8)+'px';tip.classList.add('on');document.querySelectorAll('.tip-on').forEach(x=>x.classList.remove('tip-on'));el.classList.add('tip-on')}
 function tipHide(){if(tip)tip.classList.remove('on');document.querySelectorAll('.tip-on').forEach(x=>x.classList.remove('tip-on'))}
@@ -1664,7 +1664,6 @@ draw=function(){const v=view(),pc=FX.prev!==v;const old=pc?null:snap();
  if(pc&&FX.prev){const d=ORD.indexOf(v)-ORD.indexOf(FX.prev);document.body.style.setProperty('--dx',(d>0?42:d<0?-42:0)+'px');FX.open=null;tipHide()}
  _draw();if(!S.ready)return;FX.prev=v;
  navInd(!FX.navOk);FX.navOk=true;
- if(FX.open&&v==='gare'&&isPh())mxOpen(FX.open,false);
  countdown();
  };
 }
