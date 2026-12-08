@@ -492,6 +492,18 @@ table.rank td.n:nth-child(1){text-align:left}
 .figs.fc .fig span{align-items:center}
 }
 
+@media(max-width:720px){
+.gsec .chips,.sec .chips{flex-wrap:wrap;overflow:visible;margin:0;padding:0;gap:10px}
+.chips.lft{margin-left:0}
+.gsec .chips .srch,.sec .chips .srch,.chips .srch{flex:0 0 100%;width:100%;min-height:48px;font-size:16px;padding:10px 18px;border-radius:14px}
+.chips>.chrow{flex:0 0 100%}
+.cmdbar{background:none;padding:0;min-height:0;gap:8px}
+.srchw input{min-height:50px;font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:14px}
+.cmdbar .btn{min-height:50px}
+.sres{position:fixed;left:12px;right:12px;top:auto;margin-top:8px}
+.sres .sk{width:58px}
+}
+
 /* vertical lists (Rosa, Partite) */
 .list{display:flex;flex-direction:column;gap:8px}
 .rw{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:18px;padding:12px 14px 12px 16px;cursor:pointer;transition:background .15s}
@@ -534,7 +546,7 @@ table{font-size:13.5px}th,td{padding:8px 6px}
 }
 @media(prefers-reduced-motion:no-preference){.dlg{animation:sl .2s ease-out}@keyframes sl{from{transform:translateX(30px);opacity:.5}}}
 </style>
-<meta name="vm-build" content="1796741730"></head>
+<meta name="vm-build" content="1796742511"></head>
 <body>
 
 <div class="wrap">
@@ -833,7 +845,7 @@ function vGare(){
   figs:[[S.gare.length,'Partite','In archivio',''],[S.gare.filter(g=>gEsito(g)).length,'Giocate','Con esito','g'],[todo,'Da completare','Referti','r']],
   body:`<div class="sec gsec"><span class="pillh">Tutte le partite <b>${list.length}</b></span><div class="chips lft">
    <input class="srch" id="gq" type="search" placeholder="Cerca avversario" value="${esc(gf.q)}" aria-label="Cerca">
-   ${chipsHtml('gcomp',[['','Tutte'],...comps().map(x=>[x,title(x)])],gf.comp)}
+   <div class="chrow">${chipsHtml('gcomp',[['','Tutte'],...comps().map(x=>[x,title(x)])],gf.comp)}</div>
    <select id="gst" aria-label="Esito o stato"><option value="">Esito e stato</option><optgroup label="Esito">${['W','D','L'].map(e=>`<option value="${e}" ${gf.st===e?'selected':''}>${ESN[e]}</option>`).join('')}</optgroup><optgroup label="Stato">${sts.map(s=>`<option ${gf.st===s?'selected':''}>${s}</option>`).join('')}</optgroup></select></div></div>
   <div class="md2"><div class="panel mlist" id="mlist">${months.map(m=>{const[y,mm]=m.split('-').map(Number);return`<div class="mm">${MESI[mm-1]} ${y}</div>${list.filter(x=>x.data.slice(0,7)===m).map(item).join('')}`}).join('')||'<p class="empty">Nessuna partita trovata.</p>'}</div>
   <div class="panel mdet" id="mdet">${det}</div></div>`};
