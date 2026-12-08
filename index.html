@@ -469,6 +469,12 @@ table.rank td.n:nth-child(1){text-align:left}
 .wrap .rail nav .rb.on{background:var(--acc);color:var(--accink)}
 .page{padding-bottom:110px}
 }
+.chrow{display:contents}
+@media(max-width:720px){
+.chrow{display:flex;gap:6px;flex:0 0 100%;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px;width:calc(100% + 32px)}.chrow::-webkit-scrollbar{display:none}.chrow>*{flex:none}
+.chips>span[style]{display:none}
+}
+@media(max-width:720px){.figs{flex-wrap:nowrap}.fig{gap:5px;min-width:0}.fig b{font-size:26px}.fig span{font-size:10.5px}.fig em{font-size:10px;padding:1px 5px}}
 
 /* vertical lists (Rosa, Partite) */
 .list{display:flex;flex-direction:column;gap:8px}
@@ -866,8 +872,8 @@ function vRosa(){
   figs:[[S.gio.length,'Giocatori','In rosa',''],[gols,'Gol','Dai referti','g'],[Math.round(avg*100),'% Presenza','Allenamenti','n']],
   body:`<div class="sec"><span class="pillh">Giocatori <b>${list.length}</b></span><div class="chips">
    <input class="srch" id="rq" type="search" placeholder="Cerca giocatore" value="${esc(rs.q)}" aria-label="Cerca giocatore">
-   ${chipsHtml('ruolo',[['','Tutti'],...RUOLI.filter(r=>S.gio.some(p=>p.ruolo===r)).map(r=>[r,RUOLIP[r]])],rs.ruolo)}
-   <span style="width:8px"></span>${chipsHtml('vista',[['confronto','Classifiche'],['tabella','Tabella'],['analisi','Confronto giocatori']],rs.vista)}</div></div>${body}`};
+   <div class="chrow">${chipsHtml('ruolo',[['','Tutti'],...RUOLI.filter(r=>S.gio.some(p=>p.ruolo===r)).map(r=>[r,RUOLIP[r]])],rs.ruolo)}</div>
+   <span style="width:8px"></span><div class="chrow">${chipsHtml('vista',[['confronto','Classifiche'],['tabella','Tabella'],['analisi','Confronto giocatori']],rs.vista)}</div></div></div>${body}`};
 }
 /* allenamenti: season map + inline roll call */
 let ap=null;
