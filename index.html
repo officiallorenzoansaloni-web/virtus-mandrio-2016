@@ -193,6 +193,10 @@ label.f select{border-radius:10px}
 .syncb{position:fixed;left:96px;bottom:14px;z-index:30;display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:12.5px;color:var(--mute);max-width:calc(100vw - 120px)}
 .syncb .dot{width:8px;height:8px;border-radius:50%;background:var(--mute);flex:none}.syncb .dot.ok{background:var(--acc2)}.syncb .dot.wa{background:var(--warn)}
 @media(max-width:720px){.syncb{left:10px;right:10px;bottom:76px;justify-content:center;max-width:none}}
+.syncb{position:fixed;left:96px;bottom:14px;z-index:30;display:flex;align-items:center;gap:8px;background:#151615;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:12.5px;color:var(--mute);max-width:calc(100vw - 120px)}
+.syncb .dot{width:8px;height:8px;border-radius:50%;background:var(--mute);flex:none}.syncb .dot.ok{background:var(--acc2)}.syncb .dot.wa{background:var(--warn)}
+.syncb button{background:var(--acc);color:var(--accink);border:0;border-radius:99px;padding:3px 10px;font:700 12px Manrope}
+@media(max-width:720px){.syncb{left:10px;right:10px;bottom:76px;justify-content:center;max-width:none}}
 /* v4 */
 .pad{padding:18px 20px}
 .bign{font-size:40px;font-weight:800;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -476,6 +480,18 @@ table.rank td.n:nth-child(1){text-align:left}
 }
 @media(max-width:720px){.figs{flex-wrap:nowrap}.fig{gap:5px;min-width:0}.fig b{font-size:26px}.fig span{font-size:10.5px}.fig em{font-size:10px;padding:1px 5px}}
 
+.amf{display:none}
+@media(max-width:720px){
+.amf{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 10px;padding:2px 16px}.amf::-webkit-scrollbar{display:none}.amf>*{flex:none}
+.amf .chip2.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.figs.fc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.figs.fc .fig{flex-direction:column;align-items:center;text-align:center;gap:3px}
+.figs.fc .fig b{order:-1;font-size:34px;line-height:1}
+.figs.fc .fig span{display:contents}
+.figs.fc .fig em{order:-2;justify-self:auto}
+.figs.fc .fig span{align-items:center}
+}
+
 /* vertical lists (Rosa, Partite) */
 .list{display:flex;flex-direction:column;gap:8px}
 .rw{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:18px;padding:12px 14px 12px 16px;cursor:pointer;transition:background .15s}
@@ -518,7 +534,7 @@ table{font-size:13.5px}th,td{padding:8px 6px}
 }
 @media(prefers-reduced-motion:no-preference){.dlg{animation:sl .2s ease-out}@keyframes sl{from{transform:translateX(30px);opacity:.5}}}
 </style>
-<meta name="vm-build" content="1796740476"></head>
+<meta name="vm-build" content="1796741730"></head>
 <body>
 
 <div class="wrap">
@@ -876,7 +892,7 @@ function vRosa(){
    <span style="width:8px"></span><div class="chrow">${chipsHtml('vista',[['confronto','Classifiche'],['tabella','Tabella'],['analisi','Confronto giocatori']],rs.vista)}</div></div></div>${body}`};
 }
 /* allenamenti: season map + inline roll call */
-let ap=null;
+let ap=null;let amo='';
 const apPick=()=>{const all=[...S.all].sort((a,b)=>a.data.localeCompare(b.data));
   return all.find(a=>a.data===TODAY&&!a.annullato)||[...all].reverse().find(a=>a.data<TODAY&&allStato(a)==='Da segnare')||all.find(a=>a.data>TODAY&&!a.annullato)||all[all.length-1]};
 const apLoad=a=>{ap=a?{id:a.id,data:a.data,ora:a.ora||'',campo:a.campo||'',presenti:[...(a.presenti||[])],giustificati:[],annullato:!!a.annullato,dirty:false}:null};
@@ -889,7 +905,12 @@ function vAll(){
   const pl=[...S.gio].sort((a,b)=>a.nome.localeCompare(b.nome));
   // map: sessions up to today + next 3, plus the selected one
   const past=all.filter(a=>a.data<=TODAY);const fut=all.filter(a=>a.data>TODAY).slice(0,3);
-  const cols=[...past,...fut];if(ap&&!cols.some(a=>a.id===ap.id)){cols.push(all.find(a=>a.id===ap.id));cols.sort((a,b)=>a.data.localeCompare(b.data))}
+  let cols=[...past,...fut];if(ap&&!cols.some(a=>a.id===ap.id)){cols.push(all.find(a=>a.id===ap.id));cols.sort((a,b)=>a.data.localeCompare(b.data))}
+  const mons=[...new Set(all.map(a=>a.data.slice(0,7)))];
+  if(amo&&!mons.includes(amo))amo='';
+  if(amo&&innerWidth<=720)cols=all.filter(a=>a.data.slice(0,7)===amo);
+  const mlab=m=>MM[+m.slice(5,7)-1]+(m.slice(0,4)!==TODAY.slice(0,4)?' '+m.slice(2,4):'');
+  const amf=`<div class="amf"><button class="chip2 ${amo?'':'on'}" data-amo="">Recenti</button>${mons.map(m=>`<button class="chip2 ${amo===m?'on':''}" data-amo="${m}">${mlab(m)}</button>`).join('')}</div>`;
   const cell=(a,k)=>{const P_=(a.presenti||[]).includes(k),G=false,s=allStato(a);const ic=`<i class="${s==='Annullato'?'an':P_?'y':G?'gj':s==='Programmato'?'fu':s==='Da segnare'?'ds':''}"></i>`;
     return S.edit&&s!=='Annullato'?`<button class="cb" data-cell="${esc(a.id)}|${esc(k)}" aria-label="${esc(pname(k)+', '+fd(a.data)+': '+(P_?'Presente':G?'Giustificato':'Assente'))}">${ic}</button>`:ic};
   let lm='';
@@ -908,8 +929,8 @@ function vAll(){
   return{t:'Allenamenti',sub:`Lunedì, mercoledì e venerdì · Sedute in calendario ${S.all.length}`,acts:S.edit?'<button class="btn wh" id="anew"><b>+</b>Aggiungi sedute</button>':'',
   figs:[[svolti.length,'Svolte','Sedute','g'],[num(avg,1),'Presenti','In media',''],[daSeg,'Da segnare','Sedute','r']],
   body:`${appello}
-  <div class="sec"><span class="pillh">Mappa presenze <b>${past.length}</b></span><div class="legend2"><span><i class="y"></i>Presente</span><span><i></i>Assente</span><span><i class="ds"></i>Da segnare</span><span><i class="fu"></i>Programmato</span><span><i class="an"></i>Annullato</span></div></div>
-  <div class="panel hmap"><div class="hscroll" id="hscroll"><table class="hm2"><thead><tr><th class="nm">Giocatore</th>${head}<th class="pc">%</th></tr></thead><tbody>
+  <div class="sec"><span class="pillh">Mappa presenze <b>${cols.filter(a=>a.data<=TODAY).length}</b></span><div class="legend2"><span><i class="y"></i>Presente</span><span><i></i>Assente</span><span><i class="ds"></i>Da segnare</span><span><i class="fu"></i>Programmato</span><span><i class="an"></i>Annullato</span></div></div>
+  ${amf}<div class="panel hmap"><div class="hscroll" id="hscroll"><table class="hm2"><thead><tr><th class="nm">Giocatore</th>${head}<th class="pc">%</th></tr></thead><tbody>
   ${pl.map(p=>`<tr><td class="nm"><button data-p="${esc(p.id)}">${esc(title(p.nome))}</button></td>${cols.map(a=>`<td>${cell(a,p.id)}</td>`).join('')}<td class="pc">${pctf(P[p.id].pct)}</td></tr>`).join('')}
   <tr class="tot"><td class="nm">Presenti</td>${cols.map(a=>`<td>${allStato(a)==='Svolto'?(a.presenti||[]).length:''}</td>`).join('')}<td class="pc"></td></tr></tbody></table></div>
   <div class="legend">${S.edit?'Tocca un quadratino per segnare Presente o Assente. ':''}Tocca una data per aprire l’appello di quella seduta.</div></div>`};
@@ -1069,7 +1090,7 @@ function draw(){
   if(!S.ready)return;
   const r=VIEWS[v]();
   $('#newbtn').innerHTML=(r.acts||'').replace('btn wh','btn');
-  $('#head').innerHTML=`<div class="head"><h1>${bigTitle(r.t)}</h1><div class="figs">${(r.figs||[]).map(([n,l,b,c])=>`<div class="fig"><b>${esc(n)}</b><span>${b?`<em class="${c}">${esc(b)}</em>`:''}${esc(l)}</span></div>`).join('')}</div></div>`;
+  $('#head').innerHTML=`<div class="head"><h1>${bigTitle(r.t)}</h1><div class="figs${r.t==='Allenamenti'?' fc':''}">${(r.figs||[]).map(([n,l,b,c])=>`<div class="fig"><b>${esc(n)}</b><span>${b?`<em class="${c}">${esc(b)}</em>`:''}${esc(l)}</span></div>`).join('')}</div></div>`;
   const ae=document.activeElement,fid=ae&&ae.id,pos=ae&&ae.selectionStart;
   $('#main').innerHTML=(S.stale?'<div class="note">I dati potrebbero non essere aggiornati: la connessione all’archivio è lenta.</div>':'')+r.body;
   {const hs=document.getElementById('hscroll');if(hs){const o=hs.querySelector('.hc.on');hs.scrollLeft=o?o.closest('th').offsetLeft-hs.clientWidth/2:hs.scrollWidth}}
@@ -1082,6 +1103,7 @@ document.addEventListener('click',e=>{
   const ce=t.closest('[data-cell]');if(ce&&S.edit){const[aid,pid]=ce.dataset.cell.split('|');toggleCell(aid,pid);return}
   const gs=t.closest('[data-gs]');if(gs){if(innerWidth<=960)showGara(gs.dataset.gs);else{gsel=gs.dataset.gs;render();const m=$('#mdet');if(m&&m.getBoundingClientRect().top<0)m.scrollIntoView({block:'start'})}return}
   const rk=t.closest('[data-rk]');if(rk){const k=rk.dataset.rk;rs.d=rs.k===k?-rs.d:(k==='nome'||k==='ruolo'?1:-1);rs.k=k;render();return}
+  const amb=t.closest('[data-amo]');if(amb){amo=amb.dataset.amo;render();return}
   const as=t.closest('[data-as]');if(as){if(ap&&ap.dirty&&!confirmLeave())return;apLoad(S.all.find(a=>a.id===as.dataset.as));render();scrollTo({top:0,behavior:'smooth'});return}
   const pp=t.closest('[data-ap]');if(pp&&ap&&S.edit){const k=pp.dataset.ap,s=ap.presenti.includes(k)?'P':ap.giustificati.includes(k)?'G':'';ap.presenti=ap.presenti.filter(x=>x!==k);ap.giustificati=ap.giustificati.filter(x=>x!==k);if(s==='')ap.presenti.push(k);ap.dirty=true;render();return}
   const g=t.closest('[data-g]');if(g){if(g.tagName==='A')e.preventDefault();showGara(g.dataset.g);return}
@@ -1105,6 +1127,36 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close();if((e.key===
 document.addEventListener('input',e=>{if(e.target.id==='gq'){gf.q=e.target.value;render()}if(e.target.id==='rq'){rs.q=e.target.value;render()}if(e.target.id==='cq'){rs.cpq=e.target.value;render()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='gst'){gf.st=t.value;render()}if(t.id==='amsel'){am=t.value;render()}if(t.id==='apann'&&ap){ap.annullato=t.checked;ap.dirty=true;render()}});
 addEventListener('hashchange',()=>{close();scrollTo(0,0);render()});
+
+/* ---------- Google Sheet sync (owner) ---------- */
+const SHEET_ID='15rWSYy_tIuo8S9NwhCr3Q3uknLv6KsKsXqMQ5Tcv5SA',SHEET_SRV='Google Sheets';
+const SY={last:'',t:0,busy:false,again:false,ok:0,msg:''};
+const syncRows=()=>{const rows=[['dati']];const strip=o=>{const x={...o};return x};
+  rows.push([JSON.stringify({c:'config',id:'squadra',d:S.cfg})]);
+  for(const[c,arr]of[['giocatori',S.gio],['gare',S.gare],['allenamenti',S.all]])for(const x of [...arr].sort((a,b)=>String(a.id).localeCompare(String(b.id))))rows.push([JSON.stringify({c,id:x.id,d:strip(x)})]);
+  return rows};
+function syncBadge(){let b=$('#sync');if(!b){b=document.createElement('div');b.id='sync';b.className='syncb';document.body.append(b)}
+  const t=SY.ok?new Date(SY.ok).toLocaleTimeString('it-IT'):'';
+  b.innerHTML=SY.msg?`<span class="dot wa"></span><span>${esc(SY.msg)}</span>${SY.btn?'<button id="syncgo">Riprova</button>':''}`:SY.busy?'<span class="dot"></span><span>Aggiorno il foglio dei mister…</span>':t?`<span class="dot ok"></span><span>Foglio dei mister aggiornato alle ${esc(t)}</span>`:'<span class="dot"></span><span>Foglio dei mister</span>'}
+const syncSoon=()=>{clearTimeout(SY.t);SY.t=setTimeout(()=>syncNow(false),1500)};
+async function syncNow(force){
+  if(!S.edit||!S.ready)return;
+  const rows=syncRows();const sig=JSON.stringify(rows);if(!force&&sig===SY.last)return;
+  if(SY.busy){SY.again=true;return}
+  const mcp=await window.claude?.use?.('mcp');
+  if(!mcp){SY.msg='Collegamento al foglio non disponibile in questa vista';SY.btn=false;syncBadge();return}
+  SY.busy=true;SY.msg='';syncBadge();
+  try{
+    await mcp.callTool(SHEET_SRV,'update_values',{spreadsheetId:SHEET_ID,range:`Dati!A1:A${rows.length}`,values:rows});
+    await mcp.callTool(SHEET_SRV,'batch_clear_values',{spreadsheetId:SHEET_ID,ranges:[`Dati!A${rows.length+1}:A5000`]});
+    SY.last=sig;SY.ok=Date.now();
+  }catch(e){const c=e&&e.code;
+    SY.btn=true;
+    SY.msg=c==='needs_reauth'?'Ricollega Google Sheets in claude.ai, Impostazioni, Connettori':c==='server_not_connected'?'Aggiungi Google Sheets in claude.ai, Impostazioni, Connettori':c==='approval_required'||c==='not_in_manifest'||c==='consent_required'?'Serve il tuo consenso per aggiornare il foglio dei mister':'Foglio dei mister non aggiornato';
+  }
+  SY.busy=false;syncBadge();if(SY.again){SY.again=false;syncSoon()}
+}
+document.addEventListener('click',e=>{if(e.target.id==='syncgo'){SY.msg='';syncNow(true)}});
 
 /* ---------- data: Google Sheet (lettura per tutti) + servizio di modifica (solo con codice) ---------- */
 const DEFAULT_URL='https://script.google.com/macros/s/AKfycbydciVVKy9XnH834y4DBXRyzpDfxlAr7SDUZ5lrRa599ko9iOUa5WEewG1xw60-0s6a/exec';
