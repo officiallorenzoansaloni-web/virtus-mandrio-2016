@@ -608,7 +608,7 @@ table{font-size:13.5px}th,td{padding:8px 6px}
 }
 @media(prefers-reduced-motion:no-preference){.dlg{animation:sl .2s ease-out}@keyframes sl{from{transform:translateX(30px);opacity:.5}}}
 </style>
-<meta name="vm-build" content="1796750368"></head>
+<meta name="vm-build" content="1796750447"></head>
 <body>
 
 <div class="wrap">
@@ -909,7 +909,7 @@ function vGare(){
   body:`<div class="sec gsec"><span class="pillh">Tutte le partite <b>${list.length}</b></span><div class="chips lft">
    <input class="srch" id="gq" type="search" placeholder="Cerca avversario" value="${esc(gf.q)}" aria-label="Cerca">
    <div class="chrow">${chipsHtml('gcomp',[['','Tutte'],...comps().map(x=>[x,title(x)])],gf.comp)}</div>
-   <select id="gst" aria-label="Esito o stato"><option value="">Esito e stato</option><optgroup label="Esito">${['W','D','L'].map(e=>`<option value="${e}" ${gf.st===e?'selected':''}>${ESN[e]}</option>`).join('')}</optgroup><optgroup label="Stato">${sts.map(s=>`<option ${gf.st===s?'selected':''}>${s}</option>`).join('')}</optgroup></select></div></div>
+   </div></div>
   <div class="md2"><div class="panel mlist" id="mlist">${months.map(m=>{const[y,mm]=m.split('-').map(Number);return`<div class="mm">${MESI[mm-1]} ${y}</div>${list.filter(x=>x.data.slice(0,7)===m).map(item).join('')}`}).join('')||'<p class="empty">Nessuna partita trovata.</p>'}</div>
   <div class="panel mdet" id="mdet">${det}</div></div>`};
 }
