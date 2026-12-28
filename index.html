@@ -811,6 +811,9 @@ body.vm-anim #head,body.vm-anim #main{animation:vmUp .5s var(--ease) both}
 .score.sp.L{background:rgba(255,107,94,.16);color:#ff8f85;box-shadow:inset 0 0 0 1px rgba(255,107,94,.5)}
 .score.sp.nx{background:none;color:var(--mute);font-size:12px;font-weight:600;box-shadow:none;min-width:0;padding:0}.score.sp.nx.tc{color:var(--acc)}
 .mi.on .score.sp{background:rgba(0,0,0,.15);color:inherit;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}.mi.on .score.sp.nx{background:none;box-shadow:none}
+/* copia convocati */
+.cpc{display:flex;gap:8px;align-items:flex-end;margin:0 0 10px}.cpc .f{flex:1;min-width:0}.cpc select{width:100%;min-width:0;text-overflow:ellipsis}
+.cpi{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:36px;margin:0 0 6px;font-size:14px}.cpi .sp{flex:1}.cpi [hidden]{display:none}
 /* iniziali per ruolo */
 .av.rol{color:#0b1a11!important}
 /* righe alternate */
@@ -1333,6 +1336,7 @@ function editGara(g0){
   const g=g0?structuredClone(g0):{id:uid('g'),n:Math.max(0,...S.gare.map(x=>x.n||0))+1,data:TODAY,comp:'',avv:'',ct:'C',ora:'',ritrovo:'',campo:'',note:'',minuti:{},gol:{},incontri:[]};
   const comps=[...new Set([...(S.cfg.competizioni||[]),...S.gare.map(x=>x.comp)])].filter(Boolean);
   const pl=[...S.gio].sort((a,b)=>(+(b.id in g.minuti))-(+(a.id in g.minuti))||a.nome.localeCompare(b.nome));
+  const src=S.gare.filter(x=>x.id!==g.id&&gConv(x).length).sort((a,b)=>b.data.localeCompare(a.data)||(b.n||0)-(a.n||0)),srcDef=src.find(x=>x.data<=g.data)||src[0];
   const body=`<form id="gform"><div class="fg">
   <label class="f">Data<input type="date" name="data" required value="${esc(g.data)}"></label>
   <label class="f">Competizione<input name="comp" list="clist" required value="${esc(g.comp)}"></label><datalist id="clist">${comps.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
@@ -1343,6 +1347,8 @@ function editGara(g0){
   <h3 style="margin-top:18px">Risultato</h3><p class="sm" style="margin:0">Un incontro per ogni partita della giornata (per esempio due gironi FIGC lo stesso giorno). L'esito dipende dalla competizione: tempi per FIGC e Grassroots (tempo vinto 1, pareggiato 1 a testa), gol per CSI e Winter Cup.</p>
   <div id="incs">${(g.incontri||[]).map((x,k)=>incForm(x,k,g.comp)).join('')}</div><button class="btn ghost" id="addinc" style="margin-top:10px">Aggiungi incontro</button>
   <h3 style="margin-top:18px">Convocati, minuti e gol</h3><p class="sm" style="margin:0 0 8px">Spunta i convocati. Minuti: un numero, oppure ND se non disponibili.</p>
+  ${src.length?`<div class="cpc"><label class="f">Copia i convocati da<select id="cpsel">${src.map(x=>`<option value="${esc(x.id)}" ${x===srcDef?'selected':''}>${esc(`${fdy(x.data)} · ${title(x.avv)} · ${gConv(x).length} convocati`)}</option>`).join('')}</select></label><button type="button" class="btn" id="cpgo">Copia</button></div>`:''}
+  <div class="cpi"><b id="cpn" aria-live="polite"></b><span class="sp"></span><button type="button" class="btn ghost sm2" id="cpundo" hidden>Annulla copia</button><button type="button" class="btn ghost sm2" id="cpclr">Togli tutti</button></div>
   <div class="scroll"><table><thead><tr><th></th><th>Giocatore</th><th class="n">Minuti</th><th class="n">Gol</th></tr></thead><tbody>
   ${pl.map(p=>{const c=p.id in g.minuti;return`<tr data-pr="${esc(title(p.nome))}"><td><input type="checkbox" name="c_${esc(p.id)}" ${c?'checked':''} aria-label="Convocato ${esc(p.nome)}"></td><td>${esc(title(p.nome))}</td><td class="n"><input class="mins" name="m_${esc(p.id)}" inputmode="decimal" value="${c?esc(g.minuti[p.id]):''}" aria-label="Minuti"></td><td class="n"><input class="mins" style="width:64px" name="g_${esc(p.id)}" inputmode="numeric" value="${esc((g.gol||{})[p.id]||'')}" aria-label="Gol"></td></tr>`}).join('')}
   </tbody></table></div></form>`;
@@ -1353,7 +1359,22 @@ function editGara(g0){
   $('#addinc').onclick=e=>{e.preventDefault();const f=$('#gform');incs=readIncs();const av=f.avv.value.trim().toUpperCase(),us=(S.cfg.nome||'Virtus Mandrio').toUpperCase();incs.push({girone:'',giornata:'',casa:f.ct.value==='C'?us:av,trasferta:f.ct.value==='C'?av:us,parziali:[],tempi:'',gol:''});redraw()};
   $('#incs').onclick=e=>{const b=e.target.closest('[data-rminc]');if(!b)return;e.preventDefault();incs=readIncs();incs.splice(+b.dataset.rminc,1);redraw()};
   $('#gform').oninput=e=>{const n=e.target.name||'';if(/^[mg]_/.test(n)&&e.target.value.trim()){const c=$('#gform')['c_'+n.slice(2)];if(c)c.checked=true}};
-  $('#gform').addEventListener('change',e=>{if(!/^c_/.test(e.target.name||''))return;const tb=e.target.closest('tbody'),rows=[...tb.rows];rows.sort((a,b)=>(+b.querySelector('[type=checkbox]').checked)-(+a.querySelector('[type=checkbox]').checked)||a.dataset.pr.localeCompare(b.dataset.pr));rows.forEach(r=>tb.appendChild(r))});
+  /* convocati: ordine, conteggio, copia da un'altra partita */
+  const sortConv=()=>{const tb=$('#gform tbody'),rows=[...tb.rows];rows.sort((a,b)=>(+b.querySelector('[type=checkbox]').checked)-(+a.querySelector('[type=checkbox]').checked)||a.dataset.pr.localeCompare(b.dataset.pr));rows.forEach(r=>tb.appendChild(r))};
+  const cntConv=()=>{const n=pl.filter(p=>$('#gform')['c_'+p.id].checked).length;$('#cpn').textContent=n===1?'1 convocato':n+' convocati';$('#cpclr').hidden=!n};
+  let undo=null;
+  const setConv=ids=>{const f=$('#gform');undo=pl.map(p=>[p.id,f['c_'+p.id].checked,f['m_'+p.id].value]);let kept=0;
+    for(const p of pl){const c=f['c_'+p.id],m=f['m_'+p.id],mv=m.value.trim();
+      const has=c.checked&&((mv!==''&&mv.toUpperCase()!=='ND')||f['g_'+p.id].value.trim()!=='');
+      if(ids.has(p.id))c.checked=true;else if(has)kept++;else{c.checked=false;m.value=''}}
+    sortConv();cntConv();$('#cpundo').hidden=false;return kept};
+  const keptMsg=k=>k?` · ${k===1?'1 giocatore tenuto':k+' giocatori tenuti'}: ha${k===1?'':'nno'} già minuti o gol`:'';
+  if($('#cpgo'))$('#cpgo').onclick=()=>{const x=src.find(q=>q.id===$('#cpsel').value);if(!x)return;const k=setConv(new Set(gConv(x)));toast('Convocati copiati da '+title(x.avv)+keptMsg(k))};
+  $('#cpclr').onclick=()=>{const k=setConv(new Set());toast('Convocati tolti'+keptMsg(k))};
+  $('#cpundo').onclick=()=>{const f=$('#gform');for(const[id,c,m]of undo||[]){f['c_'+id].checked=c;f['m_'+id].value=m}undo=null;$('#cpundo').hidden=true;sortConv();cntConv()};
+  $('#gform').addEventListener('input',e=>{if(/^[cmg]_/.test(e.target.name||'')){undo=null;$('#cpundo').hidden=true;cntConv()}});
+  $('#gform').addEventListener('change',e=>{if(/^c_/.test(e.target.name||''))sortConv()});
+  cntConv();
   {const cc=()=>{incs=readIncs();redraw()};$('#gform').comp.addEventListener('change',cc);$('#gform').comp.addEventListener('input',cc)}
   $('#gform').onsubmit=e=>e.preventDefault();
   $('#gsave').onclick=async()=>{const f=$('#gform');if(!f.reportValidity())return;
